@@ -1,0 +1,19 @@
+name = "snapcache-uploader"
+main = "src/index.ts"
+compatibility_date = "2026-02-01"
+workers_dev = true
+
+# Optional: route your Worker to a production domain.
+# routes = [
+#   { pattern = "share.example.com", zone_name = "example.com", custom_domain = true }
+# ]
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "your-r2-bucket-name"
+
+[observability]
+[observability.logs]
+enabled = true
+head_sampling_rate = 0.1
+invocation_logs = true

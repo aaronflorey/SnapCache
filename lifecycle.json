@@ -1,0 +1,15 @@
+{
+  "rules": [
+    {
+      "id": "expire-after-7-days",
+      "enabled": true,
+      "conditions": {},
+      "deleteObjectsTransition": {
+        "condition": {
+          "type": "Age",
+          "maxAge": 604800
+        }
+      }
+    }
+  ]
+}
