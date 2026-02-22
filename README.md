@@ -1,10 +1,11 @@
 # SnapCache Ephemeral Media Uploader
 
-Cloudflare Worker service for uploading authenticated images/videos to R2 and serving them via stable unguessable URLs.
+Cloudflare Worker service (built with Hono) for uploading authenticated images/videos to R2 and serving them via stable unguessable URLs.
 
 - Upload endpoint: `POST /upload` (API key required)
 - Public media endpoint: `GET /i/:id`
 - Health endpoint: `GET /healthz`
+- Admin console: `GET /admin` (password-only login using `UPLOAD_API_KEY`)
 - Retention: objects expire after 7 days via R2 lifecycle
 - Edge cache: Worker uses `caches.default` with a 7-day immutable cache header
 
@@ -131,6 +132,14 @@ Error status codes:
 ```json
 { "ok": true }
 ```
+
+### Admin Console
+
+- `GET /admin` shows login form and, after authentication, lists uploaded images.
+- `POST /admin/login` signs in using the upload API key as the password (no username).
+- `POST /admin/delete` deletes a listed image from R2.
+- Pagination is cursor-based via `cursor` + `limit` query params.
+
 
 ## Usage Example
 
